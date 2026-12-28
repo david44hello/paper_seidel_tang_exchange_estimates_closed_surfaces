@@ -1,0 +1,572 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.04in,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,color}
+\definecolor{ink}{rgb}{0.05,0.20,0.31}
+\definecolor{accent}{rgb}{0.03,0.31,0.37}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={The Seidel--Tang exchange estimates on closed surfaces},pdfauthor={Dave Goel}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Seidel--Tang exchange estimates on closed surfaces}
+\fancyhead[R]{\small\color{ink}D.~Goel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Lift}{\mathsf L}
+\newcommand{\E}{\mathcal E}
+\newcommand{\w}{\wedge}
+\newcommand{\rankone}[2]{|#1\rangle\langle #2|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{I}
+\numberwithin{equation}{section}
+\usepackage{enumitem,eso-pic}
+\definecolor{slatenavy}{rgb}{0.290,0.376,0.478}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\title{The Seidel--Tang exchange estimates on closed surfaces}
+\author{Dave Goel}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.0pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}The Seidel--Tang exchange estimates\\[3pt] on closed surfaces}\\[10pt]
+{\large Dave Goel}\\[4pt]
+{\small\color{ink}27 December 2026}\\[4pt]
+{\footnotesize \href{https://doi.org/10.5281/zenodo.25709158}{December 28, 2026, 08:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WTJFS.MSMBZ}{mathpreprints.org/WTJFS.MSMBZ}}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Alexander Seidel and Xiang Tang's spectator-oscillator method gives a proof
+by hand of a spectral gap for the fermionic Laughlin interaction on the plane.
+We transfer their exchange estimates to smooth closed oriented surfaces.
+A change of relative angular momentum requires a choice of local direction.
+We make this choice separately on overlapping charts and estimate the error
+relative to the interaction energy, uniformly in particle number.
+For sufficiently large dilations, the two-field argument gives
+$H^2\ge H/94+D/14$, where $D$ counts ordered products of interactions
+on disjoint pairs. Thus the estimate also bounds the mean energy left
+after removing an interacting pair from a positive-energy eigenstate.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WTJFS.MSMBZ}{mathpreprints.org/WTJFS.MSMBZ} and \href{https://github.com/david44hello/paper_seidel_tang_exchange_estimates_closed_surfaces/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-28, 08:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25709158}{doi:10.5281/zenodo.25709158} (latest \href{https://doi.org/10.5281/zenodo.25709157}{25709157}) \textperiodcentered{} \href{https://github.com/david44hello/paper_seidel_tang_exchange_estimates_closed_surfaces/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_seidel_tang_exchange_estimates_closed_surfaces/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{The result}
+
+The first Haldane pseudopotential detects the term linear in the relative
+coordinate of a pair of electrons. Seidel and Tang \cite{ST,MR} change the
+relative oscillator of a detected pair from level one to level $k$ and add
+the amplitudes for different partners of the same electron. The square of
+this sum is positive. The cross terms describe exchange with a third electron.
+
+On a surface there may be no continuous choice of direction in which
+to perform this operation. There is a second difficulty. An error small
+on three electrons can grow with the number of triples. We keep the original
+pair extraction exact and do the approximation between extraction and
+reinsertion. Theorem~\ref{thm:exchange} gives a criterion for transferring
+a family of exchange inequalities. The first application is the following.
+
+Let $X$ be a smooth connected closed oriented surface with a reference
+metric of area $2\pi$. Dilate lengths by $L$, with $L^2$ a positive integer.
+Write $\dd A$ for the resulting area form and $\dd\mu=\dd A/(2\pi)$.
+Use the induced complex structure, a Hermitian magnetic line $\LL$ of
+curvature $-i\,\dd A$ and the canonical line $K_X$. Set
+\[
+ U=H^0(X,\LL),\qquad V=H^0(X,\LL^2\otimes K_X)
+\]
+with measures $\dd\mu$ and $2\dd\mu$, respectively. In the conventions
+of \cite[\S2]{G}, a local holomorphic frame $e$ gives the pair extraction
+\[
+ T:\textstyle\bigwedge^2 U\longrightarrow V,\qquad
+ (f e)\w(h e)\longmapsto(f\,\dd h-h\,\dd f)e^2 .
+\]
+Here $|\dd z|=1$ where the metric is $2|\dd z|^2$. Orthogonal unit vectors
+have unit exterior product. This gives weight one to each planar pair
+projector.
+
+Write $b(w)$ for the adjoint of exterior multiplication by $w$ on
+$\bigwedge U$. For an orthonormal basis $(e_p)$ of $V$ put
+\[
+ B_p=b(T^*e_p),\qquad H=\sum_p B_p^*B_p,\qquad
+ D=\sum_{p,r}(B_rB_p)^*(B_rB_p)=\sum_p B_p^*H B_p .
+\]
+Both operators are independent of the basis. Each interaction in $D$
+uses two different particles from the other interaction. Both orders count.
+
+\begin{theorem}\label{thm:gap}
+For every $0<c<c_{\rm T}=8292073/774918144$ and all sufficiently large $L$,
+\begin{equation}\label{eq:gap}
+                    H^2\ \ge\ cH+\tfrac1{14}D
+\end{equation}
+on the entire fermionic Fock space. The threshold is uniform over flat
+unitary twists and compact smooth families of reference metrics.
+In particular one may take $c=1/94$.
+\end{theorem}
+
+The same conclusion holds eventually along the auxiliary sequences of
+\cite[\S2]{G}, with curvature $-i b_L\,\dd A$ and $b_L\to1$ uniformly
+with every physical derivative. Here the degree may differ from $L^2$.
+
+\begin{corollary}\label{cor:pair}
+Under the hypotheses of Theorem~\ref{thm:gap}, let $\Psi$ be a unit
+eigenstate of energy $E>0$. Remove a pair in channel $p$ with probability
+$\|B_p\Psi\|^2/E$, leaving the normalized state $B_p\Psi/\|B_p\Psi\|$ for
+each outcome of positive probability. The mean energy in the remaining
+system is at most $14(E-c)$.
+\end{corollary}
+\begin{proof}
+The probabilities sum to one. The mean is
+$\langle\Psi,D\Psi\rangle/E$, so \eqref{eq:gap} gives the bound.
+\end{proof}
+
+Goel \cite[Theorem 3.1]{G} already proved the stronger numerical gap
+$1/25$ on these surfaces using the finite certificate of OpenAI \cite{O}.
+We use the surface analysis and normal ordering of \cite{G,O}.
+The exchange construction, the two fields, the planar constants
+$c_{\rm T}$ and $1/14$, and the planar scalar and four-body comparisons
+quoted below are due to Seidel and Tang \cite[\S1 and Appendices A, C]{ST};
+we refer to \cite{ST} for their planar proofs and printed worksheets.
+Our contribution is the transfer of the exchange estimates and the
+accompanying bound on disjoint pairs to curved surfaces.
+
+During the preparation and submission of this manuscript, we learned that
+Alexander Seidel and Xiang Tang had independently observed that their
+spectator-oscillator method extends to closed surfaces. Their seven-field
+argument suggests the constant $1/50$, which is larger than the $1/94$
+proved here, though they have not yet checked all the details. The present
+paper gives a complete proof of the $1/94$ gap bound (and the disjoint-pair
+estimate \eqref{eq:gap}) on every sufficiently large smooth closed oriented
+surface.
+
+\section{Estimates with one distinguished pair}\label{sec:surface}
+
+We recall the parts of \cite[\S\S2--3]{G} used in the proof.
+Write $J=-T^*$ and, for $s=2,3,4$, put
+\[
+ W_s(v\otimes w)=Jv\w w,\quad
+ \Lift_s(\rankone{w}{v})=b(w)^*b(v),\quad
+ \E_s(F)=\Lift_s(W_s F W_s^*).
+\]
+Here $W_s$ has source $V\otimes\bigwedge^{s-2}U$ and $\Lift_s$ acts
+on operators on $\bigwedge^s U$. Both lifts are positive.
+With $G=J^*J$, $C=W_3^*W_3-G\otimes\one$ and $W_{22}=W_4(\one\otimes J)$,
+normal ordering gives \cite[(3.1)]{G}
+\begin{equation}\label{eq:square}
+ H=\E_2(\one),\quad D=\Lift_4(W_{22}W_{22}^*),\quad
+ H^2=\E_2(G)+\E_3(C)+D .
+\end{equation}
+We write $o(H)$ for a two-sided error in quadratic forms bounded by
+$\varepsilon_L H$, with $\varepsilon_L\to0$ independently of the sector.
+
+\paragraph{Jets.}
+Use the normalized centered coordinates and holomorphic frames of
+\cite[\S2]{G}. Write $u_j(x)$ and $v_p(x)$ for the Riesz vectors of
+$\sqrt{j!}[z^j]f$ and $\sqrt{p!/2^p}[z^p]h$ in the local expressions
+$f e$ and $h e^2\dd z$. The exact identity
+\begin{equation}\label{eq:jets}
+ T^*v_p(x)=\sum_{\substack{i<j\\i+j=p+1}}
+ (j-i)\sqrt{\frac{p!}{2^p i!j!}}\,u_i(x)\w u_j(x)
+\end{equation}
+follows by taking the coefficient in the Wronskian. In the planar
+Gaussian model $J$ inserts the relative level one with oscillator
+$(Z_1-Z_2)/\sqrt2$. Each slot of charge $m$ has normalized variable
+$Z=\sqrt m\,z$ and basis $Z^j/\sqrt{j!}$. Evaluation at $x$ of a finite
+oscillator vector below means the linear substitution of $u_j(x)$
+or $v_j(x)$ for these basis vectors. In particular the substitution
+commutes with $J$ by \eqref{eq:jets}.
+
+By \cite[Lemma 2.1 and (3.2)--(3.3)]{G}, fixed lists of jets are
+asymptotically orthonormal, $\|G-\one\|=o(1)$, and for fixed $p$,
+\begin{equation}\label{eq:energy}
+ 2\int_X b(T^*v_p(x))^* b(T^*v_p(x))\,\dd\mu(x)=H+o(H).
+\end{equation}
+At $p=0$ the identity is exact. The lower estimate here follows from
+the same frame norm bound as the upper estimate.
+
+\paragraph{Relative error.}
+Represent a kernel by evaluation vectors in all slots, with the
+isometric inclusion of wedges into tensors. Denote by $\mathfrak n(F)$
+the larger of two bounds. Fix either distinguished $V$ variable,
+integrate the absolute kernel over every other variable with the slot
+measures, and take the supremum over the fixed variable. Then
+\begin{equation}\label{eq:lift}
+ |\langle\Psi,\E_s(F)\Psi\rangle|
+ \le C_s\mathfrak n(F)\langle\Psi,H\Psi\rangle .
+\end{equation}
+Indeed, inserting evaluation resolutions leaves a pair annihilator on
+each side and at most two additional annihilators of uniformly bounded
+norm. Apply the arithmetic-geometric mean inequality and
+\eqref{eq:energy} at $p=0$ \cite[Lemma 3.2]{G}.
+
+A localized kernel decays faster than every power of the diameter of
+all its arguments, with uniform constants. For such kernels a zero
+planar limit on bounded physical balls implies $\mathfrak n=o(1)$.
+The tails are integrable by the uniform quadratic volume bound.
+More generally the limsup of the norm is bounded by the planar norm
+when the local limit is uniform up to rigid motions and unit phases.
+For finite jets this convergence follows from the Bergman kernel
+bounds in \cite[Lemma 2.1]{G}. Products joined by shared variables
+have the same property if all arguments are connected.
+
+\paragraph{Relative blocks.}
+In $V\otimes U$ take the center vacuum and the normalized monomial
+$\xi_a$ of degree $a$ in $(Z_1-\sqrt2 Z_2)/\sqrt3$. Set
+\[
+ R_a=3\int_X\rankone{\xi_a(x)}{\xi_a(x)}\,\dd\mu(x),
+ \qquad J_a^X=\E_3(R_a).
+\]
+In the plane this is the relative projection in the source of $W_3$,
+with the identity on the center, before applying $\E_3$.
+Indeed simultaneous translation displaces only the center, by $\sqrt m$
+times the translation for total charge $m$. Integration with weight $m$
+takes the partial trace over this oscillator and tensors the result
+with its identity \cite[\S3.2]{G}. For fixed $a$,
+\begin{equation}\label{eq:trimer}
+ J_0^X=J_1^X=J_3^X=0,\qquad
+ 0\le J_a^X\le \big(\tfrac32(a+1)+o(1)\big)H .
+\end{equation}
+The three planar null levels are those of \cite[\S1.1, after (T.1)]{ST}.
+The corresponding finite wedge identities persist exactly under
+\eqref{eq:jets}, as in \cite[\S3.3, after (3.5)]{G}. The upper bound
+follows by expanding $\xi_a$ into $a+1$ products, using Cauchy--Schwarz
+on its unit coefficient vector, the spectator annihilator bound $1+o(1)$
+and \eqref{eq:energy}.
+
+The kernel $C$ is localized by cancellation of its disconnected
+contraction \cite[\S3.1]{G}, and in the plane it has relative
+coefficients $q_a=(3a-1)(-1/2)^a$ \cite[(3.5)]{G}. The planar
+$\mathfrak n$-norms of the $R_a$ grow at most polynomially in $a$.
+Indeed a translated level $j$ overlaps a point evaluation in absolute
+value by $e^{-|z|^2/2}|z|^j/\sqrt{j!}$ in scaled distance. Its integral
+is $O(j+1)$ by weighted Cauchy--Schwarz with weight $(1+|z|^2)^{-2}$.
+Expand both vectors in $R_a$ and integrate the three free variables,
+then the center.
+
+\section{Changing the relative oscillator on a surface}
+
+Recall the exchange coefficients $\ell_{ka}$ of Seidel and Tang
+\cite[(T.2) and \S1.3]{ST}, given by the generating function
+\begin{equation}\label{eq:ell}
+ \ell_{ka}=[z^a]\frac{(z+1/2)^k}{(1+z/2)^{k+1}} .
+\end{equation}
+In particular $q_a=-2\ell_{1a}$ \cite[(T.3)]{ST}.
+
+\begin{theorem}[Exchange estimates]\label{thm:exchange}
+Let $t_k\ge0$ for $k\ge0$, with $\sum_k(k+1)^2t_k<\infty$, and
+write $B=\sum_k t_k$. Let $u\in\mathbb R$ and let $f$ be a real
+sequence of finite support. Suppose that
+\[
+ u q_a+f_a+\sum_{k\ge0}t_k\ell_{ka}\ \ge\ 0
+ \qquad(a\ge0,\ a\notin\{0,1,3\}).
+\]
+Then in the setting of Theorem~\ref{thm:gap},
+\begin{equation}\label{eq:criterion}
+ u\E_3(C)+\sum_a f_a J_a^X\ \ge\ -(B+o(1))H .
+\end{equation}
+\end{theorem}
+
+The following construction keeps the output of a pair in an ordered
+tensor product. For even $k$ the output is symmetric, although the
+original state is alternating.
+
+\begin{lemma}\label{lem:swap}
+For every fixed $k$ there are operators $G_k$ on $V$ and $M_k$ on
+$V\otimes U$ with
+\[
+ \E_2(G_k)-\E_3(M_k)\ge0,\qquad \|G_k-\one\|=o(1).
+\]
+The kernel $M_k$ is localized and its planar relative coefficients are
+$\ell_{ka}$, with identity on the center.
+\end{lemma}
+
+\begin{proof}
+Choose a finite collection of reference charts and smooth real cutoffs
+supported inside them with $\sum_\alpha\chi_\alpha^2=1$. Use a smooth
+unit tangent direction in each chart to orient the centered coordinates.
+These directions and the cutoffs vary on the reference scale. For a
+compact metric family we make such choices locally in the parameter
+and use a finite subcover. With these choices let $\phi_k^\alpha(x)$ be
+the jet substitution in $U^{\otimes2}$ of the center vacuum times
+$((Z_1-Z_2)/\sqrt2)^k/\sqrt{k!}$. Thus $\phi_1^\alpha=Jv_0^\alpha$
+exactly under the isometric inclusion. Put
+\[
+ P_\alpha=2\int_X\chi_\alpha(x)
+ \rankone{\phi_k^\alpha(x)}{v_0^\alpha(x)}\,\dd\mu(x),
+ \qquad A_\alpha=P_\alpha J^* .
+\]
+Here $P_\alpha:V\to U^{\otimes2}$, and $J^*$ on tensors includes
+projection to the alternating subspace. The factor two in the integral
+is the charge-two center measure.
+
+Let $S_{23}$ exchange the second and third tensor slots and define
+\[
+ G_k=\sum_\alpha P_\alpha^*P_\alpha,\qquad
+ M_k=\sum_\alpha(P_\alpha\otimes\one)^*S_{23}(P_\alpha\otimes\one).
+\]
+For $\Psi\in\bigwedge^N U$, take the norm on the left in the full
+ordered tensor power $U^{\otimes N}$. The operator $(A_\alpha)_{ij}$
+acts on slots $i,j$ in that order and as the identity elsewhere. Then
+\begin{equation}\label{eq:positive}
+ \frac12\sum_{\alpha,i}\norm{\sum_{j\ne i}(A_\alpha)_{ij}\Psi}^2
+ =\langle\Psi,(\E_2(G_k)-\E_3(M_k))\Psi\rangle .
+\end{equation}
+Indeed, apply the directed-pair contraction of \cite[\S1.1, immediately
+after (T.2)]{ST} chart by chart. Its sign and multiplicity use only the
+alternating input and the ordered slots. For our insertion the two
+contractions before the lifts are precisely the summands defining $G_k$
+and $M_k$ above, with $W_3^*=\sqrt3(J^*\otimes\one)$ on alternating
+triples. Summing the chart forms gives \eqref{eq:positive}.
+
+In $P_\alpha^*P_\alpha$ the two output slots join the two centers. In the
+swap kernel the first output joins the centers, and each spectator is
+joined to the opposite center. These connected products of fixed jets
+are localized. The magnetic frame phases cancel within each integrand
+of $P_\alpha$ because both vectors have charge two. The rotation weight
+has magnitude $|k-1|$. At two different centers $x,y$ the rotations
+need not cancel. On each bounded physical ball the change of directions
+in the same chart tends uniformly to zero by the coordinate transitions
+of \cite[\S2]{G}. For fixed $k$ the two rotations therefore cancel in
+the limit. Likewise $\chi_\alpha(x)\chi_\alpha(y)$ can be replaced in
+the limit by the square of the cutoff at the ball center. The supports
+are interior to their charts and localization bounds the tails.
+
+After freezing these factors, planar coherent resolution makes
+$P_\alpha$ the insertion $P_{\rm pl}^{(k)}$ of pair relative level $k$
+with identity on the pair center, times the frozen scalar. The squared
+moduli of the scalars sum to one. Thus $G_k-\one$ has zero local limit
+and tends to zero in operator norm by the Schur test. Likewise, the
+local limit of $M_k$ on $V\otimes U$ is the planar swap operator
+$(P_{\rm pl}^{(k)}\otimes\one)^*S_{23}(P_{\rm pl}^{(k)}\otimes\one)$.
+By the planar oscillator calculation immediately after \cite[(T.2)]{ST},
+this limiting operator acts as the identity on the total center and is
+diagonal in the relative spectator level $a$ with eigenvalues
+$\ell_{ka}$; reversing the relative spectator axis multiplies degree-$a$
+vectors by $(-1)^a$ and leaves these diagonal entries unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exchange}]
+For a fixed cutoff $K$ set
+\[
+ F_K=uC+\sum_a f_a R_a+\sum_{k\le K}t_kM_k,\qquad
+ b_a=u q_a+f_a+\sum_{k\le K}t_k\ell_{ka}.
+\]
+By Lemma~\ref{lem:swap} and positivity of $\E_2$,
+\begin{equation}\label{eq:upper}
+ \E_3(F_K)\le u\E_3(C)+\sum_a f_a J_a^X+
+        \left(\sum_{k\le K} t_k+o_K(1)\right)H .
+\end{equation}
+Here and below a subscript in an error term marks a fixed parameter.
+At fixed $K$, $b_a$ decays as a polynomial times $2^{-a}$ outside a
+finite set. At fixed $K,m$, the localized kernel
+$F_K-\sum_{a\le m}b_aR_a$ has planar limit $\sum_{a>m}b_aR_a$.
+The latter tends to zero in the planar kernel norm as $m\to\infty$
+by the polynomial estimate in Section~\ref{sec:surface}. Thus by
+\eqref{eq:lift}, taking the surface limsup first and then $m\to\infty$,
+the truncation error divided by the energy tends to zero uniformly
+in the state. All extracted pairs kill zero modes.
+
+By \eqref{eq:trimer}, the limiting lower bound on $\E_3(F_K)$ in units
+of $H$ is at least
+\[
+ -\frac32\sum_{a\notin\{0,1,3\}}(a+1)(-b_a)_+
+ \ \ge\ -\frac32\sum_{k>K}t_k\sum_{a\ge0}(a+1)|\ell_{ka}|.
+\]
+For $r=1+1/(k+2)$ the largest modulus of $(z+1/2)/(1+z/2)$ on
+$|z|=r$ occurs at $-r$ and equals $1+3/(k+1)$. Also
+$|1+z/2|^{-1}\le4$. Cauchy's estimate in \eqref{eq:ell} gives
+\[
+ \sum_{a\ge0}(a+1)|\ell_{ka}|
+ \le 4e^3\sum_{a\ge0}(a+1)r^{-a}=4e^3(k+3)^2 .
+\]
+The omitted tail tends to zero by hypothesis. Letting $K\to\infty$
+in the resulting bound from \eqref{eq:upper} proves the theorem.
+Only finitely many surface jets were used at each stage.
+\end{proof}
+
+\section{The two fields and the disjoint pairs}\label{sec:application}
+
+We quote only the planar inputs established in the two-field proof of
+Seidel and Tang \cite[\S1 and Appendices A, C]{ST}, referring to
+\cite{ST} for their explicit tables, planar derivations, and worksheets.
+In the plane let $d_j$ annihilate the normalized monomial of degree $j$
+and let $D_p$ annihilate the pair in \eqref{eq:jets} at the origin.
+The two fields of \cite[(T.4)]{ST} have the finite-jet form
+\begin{equation}\label{eq:fields}
+ Q_t=b_tD_t+\sum_{j\in I_t}d_j^*F_{tj},\qquad
+ F_{tj}=\sum_{p+l=t+j}\alpha_{tjpl}\,d_l D_p,\qquad t=0,2,
+\end{equation}
+with finite output sets $I_t$ and explicit real coefficients specified
+in \cite[(T.1), (T.4)]{ST}. All indices satisfy $t+j+m\le 16$ for
+$j,m\in I_t$ (so only finitely many jets enter, and the condition
+$p+l=t+j$ fixes the rotation weight within each field). Denote by $S$
+the weight-two translation average of $Q_0^*Q_0+Q_2^*Q_2$ and by $R$
+its signed four-particle part. Write $H_{\rm pl}$, $D_{\rm pl}$, and
+$J_a^{\rm pl}$ for the planar analogues of $H$, $D$, and $J_a^X$.
+The planar results of \cite[\S1 and Appendices A, C]{ST} give:
+\begin{align}
+ S&=hH_{\rm pl}-\sum_a\sigma_a J_a^{\rm pl}+R,\qquad
+ h=3691/4096, \label{eq:input}\\
+ R&\le(13/14)D_{\rm pl} \quad\text{on alternating quartets},
+ \label{eq:contact}
+\end{align}
+with real coefficients $\sigma_a$ vanishing for $a>9$, together with a
+sequence of nonnegative exchange weights $(t_k)_{k\ge0}$ (defined in
+\cite[\S1.3]{ST} as $2^{-k}$ times a degree-ten polynomial for $k\ne1$,
+with $t_1=0$, hence satisfying $\sum_k(k+1)^2t_k<\infty$) such that
+\begin{equation}\label{eq:scalar}
+ B=\sum_{k\ge0}t_k=\frac{16682}{189189},\qquad
+ q_a+\sigma_a+\sum_{k\ge0}t_k\ell_{ka}\ge0
+       \quad(a\notin\{0,1,3\}).
+\end{equation}
+Here \eqref{eq:input} is \cite[(T.5)]{ST}, \eqref{eq:contact} is the
+retained-contact four-body inequality of \cite[Appendix C.2]{ST}
+(using \cite[\S\S1.4--1.6, Appendices A.2 and C.1]{ST}), and
+\eqref{eq:scalar} is the scalar budget of \cite[\S1.3, (T.6)]{ST} with
+$q_a=-2\ell_{1a}$. For convention matching with Section~\ref{sec:surface},
+$T_{a,m}$ in \cite{ST} uses the opposite relative spectator axis to
+$\xi_a$; this multiplies degree-$a$ vectors by $(-1)^a$ and leaves the
+projection $R_a^{\rm pl}$ and operator $J_a^{\rm pl}$ unchanged, with no
+multiplicity factor from the center sum.
+
+\paragraph{Averaging the surface fields.}
+Substitute $a(u_j(x))$, the contraction by $u_j(x)$, for $d_j$ and
+$b(T^*v_p(x))$ for $D_p$ in \eqref{eq:fields}. Let $S_X$ be the integral
+of the sum of the two squares with measure $2\,\dd\mu$. We now transfer
+\eqref{eq:input} to the surface:
+\begin{equation}\label{eq:surfaces}
+ 0\le S_X=hH-\sum_a\sigma_a J_a^X+R_X+o(H).
+\end{equation}
+
+In $V\otimes\bigwedge^2 U$, use the normalized oscillator vectors
+$w_{dr}$ of \cite[\S3.2]{G} with total center in the vacuum and relative
+coordinates
+\[
+ (Z_2-Z_3)/\sqrt2\ \text{ at odd level }r,\qquad
+ \big(Z_1-(Z_2+Z_3)/\sqrt2\big)/\sqrt2\ \text{ at level }d-r .
+\]
+For a matrix $M$ on the odd indices $1\le r\le d$, set
+\[
+ R_d[M]=4\int_X\sum_{r,s} M_{rs}
+              \rankone{w_{dr}(x)}{w_{ds}(x)}\,\dd\mu(x).
+\]
+The brackets distinguish these operators from the three-particle blocks.
+Before wedging, regard $d_l D_p$ as the vector $v_p\otimes u_l$ and
+$d_m d_l D_p$ as $v_p\otimes(u_l\w u_m)$, up to the common pair sign.
+Normal ordering each surface square $Q_t^*Q_t$ as in \cite[(4.1)]{G}
+gives the signed four-particle term $-\sum_{t,j,m}(d_m F_{tj})^*(d_j F_{tm})$
+(the quartet expression immediately before \cite[(T.5)]{ST}, summed over
+$t=0,2$). Take its planar partial trace over the center with factor $2/4$.
+The two sides of each entry have equal total degree $t+j+m\le16$, so
+this trace is block diagonal in the relative degree $d\le16$. Denote
+its matrices by $M_d$. Then
+\[
+ R_X=\sum_{d=1}^{16}\E_4(R_d[M_d]).
+\]
+
+To verify \eqref{eq:surfaces}, the only contraction in each square
+$Q_t^*Q_t$ replaces a Kronecker delta by a jet inner product
+$\langle u_j(x),u_m(x)\rangle$. Its error is $o(H)$ by the fixed-jet
+Gram bound, Cauchy--Schwarz and \eqref{eq:energy}. The bare term gives
+$hH+o(H)$ by the same formula. For the three- and four-particle terms,
+subtract the indicated blocks in the source of $W_s$. The two kernels in
+each difference are localized integrals of finite jets of matching
+rotation weights. Their planar limits agree by the center trace formula
+with factor $2/s$: in the three-particle term, the unaveraged trimer
+expression immediately before \cite[(T.5)]{ST}, written in the basis of
+\cite[\S1.1, (T.1) and the definition following it]{ST}, gives the
+coefficients $-\sigma_a$ on $V\otimes U$ before applying $W_3$ (with
+$\sigma_a=0$ for $a>9$). Estimate \eqref{eq:lift} now gives
+\eqref{eq:surfaces}, as in \cite[(4.1), (4.3)]{G}.
+
+\begin{lemma}\label{lem:four}
+On the surface $R_X\le(13/14)D+o(H)$.
+\end{lemma}
+\begin{proof}
+Write $\chi_{rs}=\delta_{r1}\delta_{s1}$ and let $\mathcal W_d$ have
+planar columns $W_4 w_{dr}$ at the origin. At intrinsic degree $d+1$
+and total center vacuum, the planar contact $D_{\rm pl}$ on four
+electrons is $\mathcal W_d\chi\mathcal W_d^*$. Indeed it is
+$W_{22}W_{22}^*$ there, and the second pair insertion fixes $r=1$
+while the two pair centers have relative degree $d-1$. The signed
+term has block $\mathcal W_d M_d\mathcal W_d^*$ by construction.
+Both insertions preserve the total center. Thus the planar input
+\eqref{eq:contact} implies
+\[
+ \mathcal W_d\big((13/14)\chi-M_d\big)\mathcal W_d^*\ge0
+ \qquad(1\le d\le16).
+\]
+Apply the fourth exterior power of the linear map sending each needed
+electron monomial to $u_j(x)$. By \eqref{eq:jets} it sends the columns
+exactly to $W_4 w_{dr}(x)$. Congruence preserves positivity even at
+a singular block. Integration and positive lifting give
+\[
+ R_X\le(13/14)P,\qquad P=\sum_{d=1}^{16}\E_4(R_d[\chi]).
+\]
+
+To pass from $P$ to the surface operator $D$ without losing any part
+of the coefficient $1/14$, let $\zeta_d$ in $V\otimes V$ have center
+vacuum and relative level $d-1$. Then $w_{d1}(x)=(\one\otimes J)\zeta_d(x)$
+exactly by \eqref{eq:jets}. On the surface the positive operator
+$A=4\int_X\sum_{d=1}^{16}\rankone{\zeta_d(x)}{\zeta_d(x)}\,\dd\mu(x)$
+has an orthogonal projection as its planar limit. Localization and the
+Schur test give $\|A^2-A\|=o(1)$, so $A\le(1+o(1))\one$.
+As in \cite[(3.4)]{G}, lifting $W_{22}AW_{22}^*$ gives
+$D\ge(1-o(1))P$. The finite sum $P$ itself is $O(H)$ by
+\eqref{eq:lift}, whence $P\le D+o(H)$. This surface step keeps the
+entire coefficient of $D$ without a relative estimate on two freely
+moving pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+By \eqref{eq:scalar}, Theorem~\ref{thm:exchange} applies with $u=1$
+and $f=\sigma$. Using \eqref{eq:square}, $\|G-\one\|=o(1)$ and
+\eqref{eq:surfaces},
+\[
+ \begin{aligned}
+ H^2 &\ge (1-B-o(1))H-\sum_a\sigma_a J_a^X+D\\
+     &\ge (1-h-B-o(1))H+S_X+D-R_X\\
+     &\ge (c_{\rm T}-o(1))H+D/14 .
+ \end{aligned}
+\]
+The last line uses $S_X\ge0$, Lemma~\ref{lem:four}, and $1-h-B=c_{\rm T}$.
+A fixed strict decrease of the coefficient of $H$ absorbs the error.
+\end{proof}
+
+\section*{Acknowledgments}
+We thank Alexander Seidel and Xiang Tang for helpful correspondence.
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{G} D.~Goel, \emph{Laughlin's One-Third Electron Charge and Anyon
+Braiding Proven Across Closed Surfaces}, preprint, version 2, 23 December 2026.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}{\emph{A Fock-space inequality and the Laughlin spectral gap}},
+24 September 2026.
+\bibitem{ST} A.~Seidel and X.~Tang, \emph{Spectator methods for Laughlin
+spectral gaps}, research materials, v0.3-draft, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24770781}{doi:10.5281/zenodo.24770781}.
+See the \href{https://github.com/aseidelusa/laughlin-spectator-formalism/blob/c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb/fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.pdf}{fermionic $V_1$ reading copy} (2 December 2026),
+\S1 and Appendices A and C.
+\bibitem{MR} A.~Seidel and X.~Tang, \emph{A spectator-oscillator proof
+of a spectral gap for the bosonic Moore--Read parent Hamiltonian},
+\href{https://arxiv.org/abs/2612.41373v1}{arXiv:2612.41373v1},
+24 December 2026, pp.~16--17 and 51.
+\end{thebibliography}
+\end{document}
