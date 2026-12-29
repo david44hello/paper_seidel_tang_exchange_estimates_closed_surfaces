@@ -1,0 +1,44 @@
+lean/LaughlinDefs.lean
+lean/LaughlinGap/Asympt.lean
+lean/LaughlinGap/Coeff.lean
+lean/LaughlinGap/Fock.lean
+lean/LaughlinGap/FockSpace.lean
+lean/LaughlinGap/Forms.lean
+lean/LaughlinGap/Kernels.lean
+lean/LaughlinGap/Pair.lean
+lean/LaughlinGap/Planar.lean
+lean/LaughlinGap/Sequence.lean
+lean/LaughlinGap/Setup.lean
+lean/LaughlinSurface/Bounds.lean
+lean/LaughlinSurface/Calculus.lean
+lean/LaughlinSurface/Calculus2.lean
+lean/LaughlinSurface/ChartGeom.lean
+lean/LaughlinSurface/Charts.lean
+lean/LaughlinSurface/Compare.lean
+lean/LaughlinSurface/Decay.lean
+lean/LaughlinSurface/DecayFamily.lean
+lean/LaughlinSurface/Embed.lean
+lean/LaughlinSurface/Family.lean
+lean/LaughlinSurface/FamilyGeom.lean
+lean/LaughlinSurface/Frame.lean
+lean/LaughlinSurface/GeomDist.lean
+lean/LaughlinSurface/Geometry.lean
+lean/LaughlinSurface/JetLimit.lean
+lean/LaughlinSurface/Jets.lean
+lean/LaughlinSurface/KerLimit.lean
+lean/LaughlinSurface/Kernel.lean
+lean/LaughlinSurface/Local.lean
+lean/LaughlinSurface/LocalBound.lean
+lean/LaughlinSurface/Planarity.lean
+lean/LaughlinSurface/Poisson.lean
+lean/LaughlinSurface/Projection.lean
+lean/LaughlinSurface/Square.lean
+lean/LaughlinSurface/SubMean.lean
+lean/LaughlinSurface/Surface.lean
+lean/LaughlinSurface/System.lean
+lean/LaughlinSurface/Weighted.lean
+lean/LaughlinSurface/Weights.lean
+
+Copyright (C) Dave Goel 2026--now. These 40 files retain their original Apache-2.0 grant unchanged.
+Original release at https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/93de77786124bcf280385f038671f13a2340c8fe
+The full original terms for those files are in third_party/Apache-2.0.txt.

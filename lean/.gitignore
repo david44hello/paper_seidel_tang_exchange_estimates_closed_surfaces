@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.trace
+*.log
+*.ndjson
+*.tmp
